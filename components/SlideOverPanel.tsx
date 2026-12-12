@@ -46,7 +46,10 @@ export default function SlideOverPanel({
   // Escape key closes
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key !== "Escape") return;
+      // A modal opened on top of the panel owns Escape (v0.6.1).
+      if (e.defaultPrevented || document.querySelector("[data-modal-open]")) return;
+      onClose();
     },
     [onClose]
   );

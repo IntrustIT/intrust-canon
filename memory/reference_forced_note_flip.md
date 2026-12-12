@@ -80,6 +80,7 @@ The pattern is reserved for state changes where *the explanation IS part of the 
 - Letting the list-page row write the status directly with a generic confirm. Anti-canon — confirmation isn't capture.
 - Posting the note as a side effect AFTER the status flip. If the user closes the editor mid-write, status is changed but no note is saved. Atomic-or-nothing.
 - A modal asking "Why?" with a single text input as a quickie. The pattern uses the full editor for two reasons: (1) the user often needs to update related fields while in the flip mindset, and (2) the editor's existing UX (autosave, validation, etc.) carries over.
+  - **Exception — Issue Resolve (v0.6.1).** Issues resolve through `IssueResolveModal`, which captures the resolution (and any other empty required field) atomically with the status flip, from every surface: list row, meeting IDS / Stractical, dashboard and the issue editor's status menu. See `reference_form_validation_display.md` §3. This pattern stays the rule for rock off-track and other check-in-style flips.
 
 ## See also
 

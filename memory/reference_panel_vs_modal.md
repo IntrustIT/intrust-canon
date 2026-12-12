@@ -24,7 +24,8 @@ Established 2026-05-07 (session 47, B2 of `project_design_punchlist.md`) at Rick
 Every centered overlay uses the `<Modal>` primitive. Don't roll your own `<div className="fixed inset-0 z-50 ...">` wrapper.
 
 **Visual shape:**
-- Backdrop: `fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4`
+- Backdrop: `fixed inset-0 z-[60] flex items-center justify-center bg-black/40 p-4`. z-[60] (v0.6.1) sits above SlideOverPanel (z-50) and the panel's edge tabs/drawers (Discussion, prep, z-[51]/[52]), which otherwise drew over a modal opened from a panel; below menus, toasts and confirm dialogs (z-[100]).
+- Carries `data-modal-open` so a SlideOverPanel underneath leaves Escape to the modal (Esc closes only the top layer).
 - Container: `bg-white rounded-2xl shadow-xl w-full max-w-md p-5` (default; `width` prop accepts any Tailwind max-width)
 - Title: `<h3 className="text-base font-bold text-gray-900 mb-1">`
 - Subtitle (optional): `<p className="text-xs text-gray-500 mb-3">`
@@ -69,7 +70,7 @@ Every centered overlay uses the `<Modal>` primitive. Don't roll your own `<div c
 - Drawer-shaped views: `MetricChartDrawer` (will migrate from ad-hoc to slide-over via punchlist)
 
 **Modals (use `<Modal>`):**
-- `IssueResolveModal` — required-text resolution + 4-option follow-up
+- `IssueResolveModal` — the one resolve pop-up: required resolution, plus any caller-listed required field that's empty (`requiredFields`), + 4-option follow-up
 - `RouteIssueModal` — team picker + note + Route button
 - `confirmDestructive` (lib helper) — destructive-action confirmations
 - Future: `confirmAction` — non-destructive action confirmation (#732)

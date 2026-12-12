@@ -93,7 +93,11 @@ export default function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+      // z-[60]: above SlideOverPanel (z-50) and its edge tabs (z-[51]/[52]);
+      // below menus, toasts and confirm dialogs (z-[100]). data-modal-open
+      // lets a panel underneath leave Escape to the modal.
+      data-modal-open=""
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 p-4"
       onClick={(e) => {
         if (closeOnBackdrop && e.target === e.currentTarget) onClose();
       }}
