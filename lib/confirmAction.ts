@@ -35,17 +35,27 @@ export async function confirmAction(opts: ConfirmActionOptions): Promise<boolean
 
     function cleanup() {
       try { document.body.removeChild(root); } catch { /* ignore */ }
-      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("keydown", onKey, true);
     }
     function settle(result: boolean) {
       cleanup();
       resolve(result);
     }
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") settle(false);
+      if (e.key === "Escape") {
+        // Top layer: Escape cancels the dialog and goes no further, so the
+        // panel/modal underneath doesn't also react to it.
+        e.preventDefault();
+        e.stopPropagation();
+        settle(false);
+      }
       // Enter is handled by whichever button has focus (Confirm by default).
     }
-    window.addEventListener("keydown", onKey);
+    // Capture phase (v0.6.1): a capture listener added during the Escape
+    // that opened this dialog (a dirty panel's Esc) doesn't see that same
+    // keypress, so the dialog no longer cancels itself the instant it opens,
+    // and it runs before panel/modal Escape listeners.
+    window.addEventListener("keydown", onKey, true);
 
     root.innerHTML = `
       <div class="fixed inset-0 z-[100] flex items-center justify-center">
